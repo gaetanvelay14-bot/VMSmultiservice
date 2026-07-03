@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="./vms-scene.js"></script>
+  <style>
+    html { scroll-behavior: smooth; overflow-anchor: none; }
+    body { margin: 0; overflow-anchor: none; }
+    ::selection { background: #37E066; color: #0B0C0A; }
+  </style>
+</helmet>
+
+<div style="background:#F7F7F4; color:#14151A; font-family:'Inter',-apple-system,sans-serif; overflow-x:hidden;">
+
+  <nav style="position:sticky; top:0; z-index:60; display:flex; align-items:center; justify-content:space-between; padding:{{ navPadding }}; background:{{ navBg }}; backdrop-filter:{{ navBlur }}; -webkit-backdrop-filter:{{ navBlur }}; border-bottom:1px solid rgba(20,21,18,0.07); transition:background 0.3s ease;">
+    <a href="#top" style="display:flex; align-items:center; gap:10px; text-decoration:none; color:#14151A; min-width:0;">
+      <img src="assets/vms-logo.png" alt="VMS" style="width:34px; height:34px; border-radius:9px; object-fit:cover; flex-shrink:0;" />
+      <span style="font-weight:800; font-size:15px; letter-spacing:-0.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">VMS <span style="font-weight:500; color:#6b6d63;">Multiservices</span></span>
+    </a>
+    <div style="display:{{ navLinksDisplay }}; align-items:center; gap:34px;">
+      <a href="#features" style="color:#14151A; text-decoration:none; font-size:14px; font-weight:500;">Services</a>
+      <a href="#demo" style="color:#14151A; text-decoration:none; font-size:14px; font-weight:500;">Démo</a>
+      <a href="#benefits" style="color:#14151A; text-decoration:none; font-size:14px; font-weight:500;">Avantages</a>
+      <a href="#contact" style="color:#14151A; text-decoration:none; font-size:14px; font-weight:500;">Contact</a>
+    </div>
+    <a href="{{ telHref }}" style="background:#14151A; color:#fff; padding:{{ ctaPadding }}; border-radius:100px; font-size:13.5px; font-weight:700; text-decoration:none; white-space:nowrap; flex-shrink:0;">{{ navCtaLabel }}</a>
+  </nav>
+
+  <div id="demo" ref="{{ missionWrapRef }}" style="position:relative; height:520vh; overflow-anchor:none;">
+    <div style="{{ pinStyle }}">
+      <canvas ref="{{ canvasRef }}" style="position:absolute; inset:0; width:100%; height:100%; display:block;"></canvas>
+
+      <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(8,9,7,0.4), rgba(8,9,7,0) 38%, rgba(8,9,7,0) 68%, rgba(8,9,7,0.6)); pointer-events:none;"></div>
+
+      <div style="position:absolute; top:13%; left:50%; transform:translateX(-50%); text-align:center; width:min(760px,88vw); opacity:{{ heroOpacity }}; transition:opacity 0.15s linear;">
+        <div style="font-size:12.5px; letter-spacing:0.22em; text-transform:uppercase; color:rgba(255,255,255,0.82); margin-bottom:{{ heroKickerMb }}; font-weight:700;">Multiservices maison &amp; jardin</div>
+        <h1 style="font-size:clamp(30px,7vw,60px); line-height:1.08; font-weight:800; color:#fff; margin:0 0 16px; letter-spacing:-0.02em;">VMS — Transformez votre maison avec une équipe professionnelle</h1>
+        <p style="font-size:clamp(14px,3.6vw,17px); line-height:1.55; color:rgba(255,255,255,0.9); margin:0 0 26px; max-width:540px; margin-left:auto; margin-right:auto;">Entretien, rénovation et réparations — visualisés en temps réel.</p>
+        <a href="{{ telHref }}" style="pointer-events:auto; display:inline-flex; align-items:center; gap:10px; background:{{ accentColor }}; color:#0B0C0A; padding:14px 26px; border-radius:100px; font-weight:800; font-size:14.5px; text-decoration:none; box-shadow:0 16px 34px -12px {{ accentGlow }};">Demander un devis gratuit</a>
+      </div>
+
+      <sc-for list="{{ stageLabels }}" as="lbl" hint-placeholder-count="5">
+        <div style="position:absolute; top:{{ lbl.top }}; left:{{ lbl.left }}; transform:translate(-50%,-50%); opacity:{{ lbl.opacity }}; transition:opacity 0.2s ease; font-size:13px; font-weight:700; color:#fff; text-shadow:0 2px 12px rgba(0,0,0,0.4); pointer-events:none; white-space:nowrap; letter-spacing:0.01em;">{{ lbl.text }}</div>
+      </sc-for>
+
+      <div style="position:absolute; right:{{ scrollNavRight }}; top:50%; transform:translateY(-50%); display:{{ scrollNavDisplay }}; flex-direction:column; align-items:center; gap:14px;">
+        <button onClick="{{ scrollUp }}" style="width:34px; height:34px; border-radius:50%; border:1px solid rgba(255,255,255,0.4); background:rgba(20,20,18,0.28); backdrop-filter:blur(6px); color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:12px;">▲</button>
+        <div style="width:2px; height:60px; background:rgba(255,255,255,0.28); border-radius:2px; position:relative; overflow:hidden;">
+          <div style="position:absolute; top:0; left:0; width:100%; height:{{ scrollBarPct }}; background:{{ accentColor }};"></div>
+        </div>
+        <button onClick="{{ scrollDown }}" style="width:34px; height:34px; border-radius:50%; border:1px solid rgba(255,255,255,0.4); background:rgba(20,20,18,0.28); backdrop-filter:blur(6px); color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:12px;">▼</button>
+      </div>
+
+      <div style="position:absolute; bottom:0; left:0; right:0; display:flex; align-items:center; justify-content:space-between; gap:{{ captionGap }}; padding:{{ captionPadding }}; background:linear-gradient(0deg, rgba(8,9,7,0.7), rgba(8,9,7,0));">
+        <div style="font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.65); font-weight:700; min-width:{{ stageIndexMinWidth }}; flex-shrink:0;">{{ stageIndexLabel }}</div>
+        <div style="font-size:{{ captionFontSize }}; font-weight:600; color:#fff; text-align:center; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;">{{ stageCaption }}</div>
+        <div style="display:{{ stageDotsDisplay }}; gap:6px; min-width:70px; justify-content:flex-end; flex-shrink:0;">
+          <sc-for list="{{ stageDots }}" as="dot" hint-placeholder-count="6">
+            <div style="width:{{ dot.size }}; height:6px; border-radius:3px; background:{{ dot.color }}; transition:all 0.2s;"></div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="features" style="padding:{{ sectionPadding }}; max-width:1180px; margin:0 auto;">
+    <div style="text-align:center; max-width:640px; margin:0 auto 64px;">
+      <div style="font-size:12.5px; letter-spacing:0.24em; text-transform:uppercase; color:{{ accentColor }}; font-weight:800; margin-bottom:14px;">Nos services</div>
+      <h2 style="font-size:clamp(28px,3.6vw,42px); font-weight:800; letter-spacing:-0.02em; margin:0 0 16px;">Trois façons de prendre soin de votre maison</h2>
+      <p style="font-size:16px; color:#5b5d54; line-height:1.6; margin:0;">Une équipe, un suivi visuel, des résultats mesurables.</p>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:24px;">
+      <sc-for list="{{ features }}" as="f" hint-placeholder-count="3">
+        <div style="background:#fff; border:1px solid rgba(20,21,18,0.08); border-radius:22px; padding:38px 32px; box-shadow:0 1px 2px rgba(0,0,0,0.03); transform:perspective(900px) rotateX(0deg) translateY(0); transition:transform 0.4s cubic-bezier(.2,.8,.2,1), box-shadow 0.4s ease;" style-hover="transform:perspective(900px) rotateX(5deg) translateY(-8px); box-shadow:0 34px 64px -30px rgba(20,21,18,0.28);">
+          <div style="width:50px; height:50px; border-radius:13px; background:{{ f.iconBg }}; display:flex; align-items:center; justify-content:center; margin-bottom:24px; font-size:23px;">{{ f.icon }}</div>
+          <h3 style="font-size:19px; font-weight:700; margin:0 0 10px; letter-spacing:-0.01em;">{{ f.title }}</h3>
+          <p style="font-size:14.5px; line-height:1.6; color:#5b5d54; margin:0;">{{ f.desc }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="benefits" style="background:#0B0C0A; color:#fff; padding:{{ benefitsPadding }};">
+    <div style="max-width:1180px; margin:0 auto;">
+      <div style="max-width:640px; margin:0 0 64px;">
+        <div style="font-size:12.5px; letter-spacing:0.24em; text-transform:uppercase; color:{{ accentColor }}; font-weight:800; margin-bottom:14px;">Pourquoi VMS</div>
+        <h2 style="font-size:clamp(28px,3.6vw,42px); font-weight:800; letter-spacing:-0.02em; margin:0; color:#fff;">Une expérience pensée comme un produit, pas comme un chantier</h2>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:1px; background:rgba(255,255,255,0.09); border-radius:20px; overflow:hidden;">
+        <sc-for list="{{ benefits }}" as="b" hint-placeholder-count="5">
+          <div style="background:#0B0C0A; padding:34px 26px;">
+            <div style="font-size:15px; font-weight:800; color:{{ accentColor }}; margin-bottom:18px;">{{ b.num }}</div>
+            <div style="font-size:16px; font-weight:700; margin-bottom:8px; color:#fff;">{{ b.title }}</div>
+            <div style="font-size:13.5px; color:rgba(255,255,255,0.6); line-height:1.55;">{{ b.desc }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact" style="padding:{{ footerPadding }}; max-width:1180px; margin:0 auto;">
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:48px; padding-bottom:48px; border-bottom:1px solid rgba(20,21,18,0.08);">
+      <div style="max-width:320px;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
+          <img src="assets/vms-logo.png" style="width:32px; height:32px; border-radius:8px; object-fit:cover;" alt="VMS" />
+          <span style="font-weight:800; font-size:15px;">VMS Multiservices</span>
+        </div>
+        <p style="font-size:14px; color:#5b5d54; line-height:1.6; margin:0;">Entretien extérieur, rénovation intérieure et réparations — une équipe professionnelle, un suivi transparent.</p>
+      </div>
+      <div>
+        <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.14em; color:#8a8c82; font-weight:700; margin-bottom:16px;">Contact</div>
+        <div style="display:flex; flex-direction:column; gap:10px; font-size:14.5px;">
+          <a href="{{ telHref }}" style="color:#14151A; text-decoration:none;">{{ ctaPhoneDisplay }}</a>
+          <a href="mailto:contact@vms-multiservices.fr" style="color:#14151A; text-decoration:none;">contact@vms-multiservices.fr</a>
+          <span style="color:#5b5d54;">Zone d'intervention à préciser</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.14em; color:#8a8c82; font-weight:700; margin-bottom:16px;">Navigation</div>
+        <div style="display:flex; flex-direction:column; gap:10px; font-size:14.5px;">
+          <a href="#features" style="color:#14151A; text-decoration:none;">Services</a>
+          <a href="#demo" style="color:#14151A; text-decoration:none;">Démo</a>
+          <a href="#benefits" style="color:#14151A; text-decoration:none;">Avantages</a>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; padding-top:28px; font-size:12.5px; color:#8a8c82;">
+      <span>© 2026 VMS Multiservices</span>
+      <span>Devis gratuit sous 24h</span>
+    </div>
+  </footer>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{},&quot;accentColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#FF8A3D&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#37E066&quot;,&quot;#FF8A3D&quot;,&quot;#2F6BFF&quot;]},&quot;ctaPhone&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;+33 1 23 45 67 89&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contact&quot;},&quot;showStageLabels&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Démo 3D&quot;}}">
+function mapRange(v, a, b, oa, ob) {
+  var t = (v - a) / (b - a);
+  t = Math.max(0, Math.min(1, t));
+  t = t * t * (3 - 2 * t);
+  return oa + (ob - oa) * t;
+}
+
+class Component extends DCLogic {
+  state = { progress: 0, navScrolled: false, pinMode: 'before', isMobile: (typeof window !== 'undefined' && window.innerWidth < 780) };
+  canvasRef = React.createRef();
+  missionWrapRef = React.createRef();
+  scene = null;
+  _ticking = false;
+  _mounted = false;
+
+  componentDidMount() {
+    this._mounted = true;
+    this._trySetupScene();
+    window.addEventListener('resize', this.onResize);
+    this._pollLoop();
+  }
+
+  componentWillUnmount() {
+    this._mounted = false;
+    window.removeEventListener('resize', this.onResize);
+    if (this._pollRaf) cancelAnimationFrame(this._pollRaf);
+    if (this.scene) this.scene.dispose();
+  }
+
+  _pollLoop = () => {
+    if (!this._mounted) return;
+    this.onScroll();
+    this._updatePinMode();
+    this._pollRaf = requestAnimationFrame(this._pollLoop);
+  };
+
+  _updatePinMode = () => {
+    var wrap = this.missionWrapRef.current;
+    if (!wrap) return;
+    var rect = wrap.getBoundingClientRect();
+    var vh = window.innerHeight;
+    var mode;
+    if (rect.top > 0) mode = 'before';
+    else if (rect.bottom < vh) mode = 'after';
+    else mode = 'pinned';
+    if (mode !== this._lastPinMode) {
+      this._lastPinMode = mode;
+      this.setState({ pinMode: mode });
+    }
+  };
+
+  _trySetupScene = () => {
+    if (!this._mounted) return;
+    if (!this.canvasRef.current || !window.VMSScene || !window.THREE) {
+      setTimeout(this._trySetupScene, 80);
+      return;
+    }
+    this.scene = new window.VMSScene(this.canvasRef.current);
+    this.scene.start();
+    var host = this.canvasRef.current.parentElement;
+    if (host) {
+      host.addEventListener('mousemove', this.onMouseMove);
+      host.addEventListener('touchmove', this.onTouchMove, { passive: true });
+    }
+  };
+
+  onTouchMove = (e) => {
+    if (!e.touches || !e.touches[0]) return;
+    var rect = e.currentTarget.getBoundingClientRect();
+    var t = e.touches[0];
+    var nx = ((t.clientX - rect.left) / rect.width) * 2 - 1;
+    var ny = ((t.clientY - rect.top) / rect.height) * 2 - 1;
+    if (this.scene) this.scene.setMouse(nx * 0.4, ny * 0.4);
+  };
+
+  onMouseMove = (e) => {
+    var rect = e.currentTarget.getBoundingClientRect();
+    var nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    var ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+    if (this.scene) this.scene.setMouse(nx, ny);
+  };
+
+  onScroll = () => {
+    if (this._ticking) return;
+    this._ticking = true;
+    requestAnimationFrame(() => {
+      this._ticking = false;
+      var navScrolled = window.scrollY > 20;
+      var wrap = this.missionWrapRef.current;
+      if (wrap) {
+        var rect = wrap.getBoundingClientRect();
+        var vh = window.innerHeight;
+        var total = wrap.offsetHeight - vh;
+        var p = total > 0 ? (-rect.top) / total : 0;
+        p = Math.max(0, Math.min(1, p));
+        if (this.scene) this.scene.setProgress(p);
+        if (Math.abs(p - this.state.progress) > 0.0015 || navScrolled !== this.state.navScrolled) {
+          this.setState({ progress: p, navScrolled: navScrolled });
+        }
+      } else if (navScrolled !== this.state.navScrolled) {
+        this.setState({ navScrolled: navScrolled });
+      }
+    });
+  };
+
+  onResize = () => {
+    if (this.scene) this.scene.resize();
+    var isMobile = window.innerWidth < 780;
+    if (isMobile !== this.state.isMobile) this.setState({ isMobile: isMobile });
+  };
+
+  scrollBy = (dir) => () => {
+    window.scrollBy({ top: window.innerHeight * 0.85 * dir, behavior: 'smooth' });
+  };
+
+  renderVals() {
+    var p = this.state.progress;
+    var isMobile = this.state.isMobile;
+    var accentColor = this.props.accentColor || '#37E066';
+    var showLabels = this.props.showStageLabels !== false;
+    var phoneRaw = this.props.ctaPhone || '+33 1 23 45 67 89';
+    var telHref = 'tel:' + phoneRaw.replace(/[^0-9+]/g, '');
+
+    var heroOpacity = 1 - mapRange(p, 0, 0.09, 0, 1);
+
+    var stagesDef = [
+      { t0: 0, t1: 0.14, label: 'Étape 1 / 6', caption: "Arrivée sur site — l'équipe VMS est en route" },
+      { t0: 0.14, t1: 0.4, label: 'Étape 2 / 6', caption: 'Entretien extérieur — tonte et soin du jardin en direct' },
+      { t0: 0.4, t1: 0.66, label: 'Étape 3 / 6', caption: 'Rénovation intérieure — cuisine, salle de bain, salon transformés' },
+      { t0: 0.66, t1: 0.82, label: 'Étape 4 / 6', caption: 'Résultat global — une maison entièrement transformée' },
+      { t0: 0.82, t1: 0.92, label: 'Étape 5 / 6', caption: 'Fin de mission — le technicien range et repart' },
+      { t0: 0.92, t1: 1.01, label: 'Étape 6 / 6', caption: "Vue d'ensemble — votre maison, entre de bonnes mains" }
+    ];
+    var activeStage = stagesDef[stagesDef.length - 1];
+    for (var i = 0; i < stagesDef.length; i++) {
+      if (p >= stagesDef[i].t0 && p < stagesDef[i].t1) { activeStage = stagesDef[i]; break; }
+    }
+
+    var stageDots = stagesDef.map(function (s) {
+      var active = p >= s.t0 && p < s.t1;
+      return { size: active ? '22px' : '6px', color: active ? accentColor : 'rgba(255,255,255,0.35)' };
+    });
+
+    var labelDefs = [
+      { text: 'Cuisine', top: '27%', left: '50%', t0: 0.4, t1: 0.66 },
+      { text: 'Salle de bain', top: '27%', left: '64%', t0: 0.44, t1: 0.66 },
+      { text: 'Salon', top: '66%', left: '56%', t0: 0.5, t1: 0.66 },
+      { text: 'Après', top: '20%', left: '40%', t0: 0.66, t1: 0.86 },
+      { text: 'Après', top: '66%', left: '40%', t0: 0.66, t1: 0.86 }
+    ];
+    var stageLabels = labelDefs.map(function (l) {
+      var op = showLabels ? mapRange(p, l.t0, l.t0 + 0.04, 0, 1) * mapRange(p, l.t1 - 0.04, l.t1, 1, 0) : 0;
+      return { text: l.text, top: l.top, left: l.left, opacity: Math.max(0, Math.min(1, op)) };
+    });
+
+    var features = [
+      { icon: '🌿', iconBg: '#e9f9ee', title: 'Entretien extérieur intelligent', desc: 'Tonte, taille et soin du jardin avec suivi visuel de chaque intervention.' },
+      { icon: '🛠️', iconBg: '#fff1e4', title: 'Rénovation intérieure complète', desc: 'Cuisine, salle de bain, salon — transformés par une équipe qualifiée.' },
+      { icon: '⚡', iconBg: '#eef1ff', title: 'Intervention rapide', desc: 'Une équipe mobile, disponible rapidement, partout dans votre secteur.' }
+    ];
+
+    var benefits = [
+      { num: '01', title: 'Rapide', desc: 'Intervention planifiée et exécutée sans délai.' },
+      { num: '02', title: 'Fiable', desc: 'Une équipe professionnelle, engagée sur chaque mission.' },
+      { num: '03', title: 'Professionnel', desc: "Un savoir-faire multiservices, du jardin à l'intérieur." },
+      { num: '04', title: 'Transparent', desc: 'Un suivi clair de chaque étape, sans surprise.' },
+      { num: '05', title: 'Suivi visuel', desc: 'Visualisez la progression de vos travaux en temps réel.' }
+    ];
+
+    var base = 'left:0; width:100%; height:100vh; overflow:hidden; background:linear-gradient(180deg,#eae8dd,#dcdacd); ';
+    var pinStyle = this.state.pinMode === 'after'
+      ? base + 'position:absolute; bottom:0;'
+      : this.state.pinMode === 'pinned'
+      ? base + 'position:fixed; top:0;'
+      : base + 'position:absolute; top:0;';
+
+    return {
+      canvasRef: this.canvasRef,
+      missionWrapRef: this.missionWrapRef,
+      pinStyle: pinStyle,
+      heroOpacity: heroOpacity,
+      heroKickerMb: isMobile ? '10px' : '16px',
+      stageIndexLabel: activeStage.label,
+      stageCaption: activeStage.caption,
+      stageDots: stageDots,
+      stageDotsDisplay: isMobile ? 'none' : 'flex',
+      stageIndexMinWidth: isMobile ? '58px' : '90px',
+      captionFontSize: isMobile ? '12.5px' : '16px',
+      captionGap: isMobile ? '10px' : '24px',
+      captionPadding: isMobile ? '14px 16px' : '22px 40px',
+      stageLabels: stageLabels,
+      scrollBarPct: Math.round(p * 100) + '%',
+      scrollNavDisplay: isMobile ? 'none' : 'flex',
+      scrollNavRight: isMobile ? '12px' : '28px',
+      navBg: this.state.navScrolled ? 'rgba(247,247,244,0.85)' : 'rgba(247,247,244,0)',
+      navBlur: this.state.navScrolled ? 'blur(14px)' : 'none',
+      navPadding: isMobile ? '12px 16px' : '14px 40px',
+      navLinksDisplay: isMobile ? 'none' : 'flex',
+      navCtaLabel: isMobile ? 'Devis gratuit' : 'Demander un devis gratuit',
+      ctaPadding: isMobile ? '10px 16px' : '11px 22px',
+      sectionPadding: isMobile ? '64px 20px 56px' : '130px 40px 120px',
+      benefitsPadding: isMobile ? '64px 20px' : '120px 40px',
+      footerPadding: isMobile ? '56px 20px 28px' : '80px 40px 40px',
+      scrollUp: this.scrollBy(-1),
+      scrollDown: this.scrollBy(1),
+      features: features,
+      benefits: benefits,
+      accentColor: accentColor,
+      accentGlow: accentColor + '80',
+      telHref: telHref,
+      ctaPhoneDisplay: phoneRaw
+    };
+  }
+}
+
+</script>
+</body>
+</html>
